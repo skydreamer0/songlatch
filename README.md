@@ -1,4 +1,4 @@
-<p align="center"><a href="https://skydreamer0.github.io/songlatch/"><img src="img/social.png" alt="Songlatch: give your old speaker an encore" width="820"></a></p>
+<p align="center"><a href="https://skydreamer0.github.io/songlatch/"><img src="docs/img/social.png" alt="Songlatch: give your old speaker an encore" width="820"></a></p>
 
 # Songlatch
 
@@ -23,18 +23,20 @@ Songlatch plays your Windows PC's sound on the network speaker you already own. 
 ## In this repository
 
 ```
-index.html         page content
-css/site.css       colours, type and layout
-js/site.js         speaker and volume drawings
-img/               logo, icon and screenshots
+docs/              the website, served by GitHub Pages
+  index.html       page content
+  css/site.css     colours, type and layout
+  js/site.js       speaker and volume drawings
+  img/             logo, icon and screenshots
+index.html         sends visitors to docs/ if Pages serves the repository root
 README.md          this page
 README.zh-TW.md    this page in Traditional Chinese
 ```
 
-GitHub Pages serves the website from the main branch. There is no build step. To preview the website:
+There is no build step. To preview the website:
 
 ```
-python -m http.server 8000
+python -m http.server 8000 --directory docs
 ```
 
 Then open http://localhost:8000.

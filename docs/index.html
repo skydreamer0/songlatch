@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songlatch</title>
+<meta name="description" content="Songlatch plays your Windows PC's sound on the network speaker you already own, and starts by itself in the morning, when you get home and at bedtime.">
+<meta property="og:title" content="Songlatch">
+<meta property="og:description" content="Give your old speaker an encore.">
+<meta property="og:image" content="https://skydreamer0.github.io/songlatch/img/social.png">
+<meta property="og:url" content="https://skydreamer0.github.io/songlatch/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#top" id="top"><img src="img/logo-ink.svg" alt="Songlatch"></a>
+      <a href="#day">Scenes</a>
+      <a href="#ai">AI control</a>
+      <a href="#needs">What you need</a>
+      <a href="#status">Status</a>
+    </nav>
+    <div class="stage">
+      <div>
+        <h1>Give your old speaker an encore</h1>
+        <p class="lead">Songlatch plays your Windows PC’s sound on the network speaker you already own. It can start by itself in the morning, when you get home and at bedtime.</p>
+        <a class="button" href="#day">See what it does</a>
+        <p class="aside">Songlatch is still being built, so there is nothing to download yet. An earlier version, under the name EncoreCast, is <a href="https://github.com/skydreamer0/encorecast">open source on GitHub</a>.</p>
+      </div>
+      <div class="set">
+        <svg id="speaker" viewBox="0 0 560 540" role="img" aria-label="Illustration of a speaker with sound moving across its grille">
+          <path d="M150 500h44l-8 34h-28zM366 500h44l-8 34h-28z" fill="#211f1d"/>
+          <rect x="10" y="14" width="540" height="496" rx="70" fill="#211f1d"/>
+          <g id="grille" fill="#e9a26b"></g>
+        </svg>
+        <img class="shot" src="img/panel-light.png" width="720" height="1200" alt="The Songlatch panel playing a sample song at volume 15 on a living room speaker">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="day">
+  <div class="wrap intro">
+    <h2>Music that knows when to start and when to stop</h2>
+    <p class="lead">A scene connects the speaker, sets the volume and resumes Spotify. Run one with a tap, or let it run on its own.</p>
+  </div>
+  <div class="day">
+    <article class="morning">
+      <svg data-curve="morning" viewBox="0 0 400 150" role="img" aria-label="Volume rising from 1 to 10 over ten minutes"></svg>
+      <div><span>07:30, volume 1</span><span>07:40, volume 10</span></div>
+      <h3>Morning rises gently</h3>
+      <p>Choose the time and the days. Turn on fade-in and the music climbs from volume 1. Touch the volume and it leaves the rest to you.</p>
+    </article>
+    <article class="home">
+      <svg data-curve="home" viewBox="0 0 400 150" role="img" aria-label="Volume steady at 15"></svg>
+      <div><span>You walk in</span><span>Volume 15</span></div>
+      <h3>Home is already playing</h3>
+      <p>Set up an iPhone automation once, and joining your home Wi‑Fi can start the music. If something is already playing, it stays out of the way.</p>
+    </article>
+    <article class="bed">
+      <svg data-curve="bed" viewBox="0 0 400 150" role="img" aria-label="Volume steady at 8, then fading out at the end"></svg>
+      <div><span>Volume 8</span><span>Off after 30 min</span></div>
+      <h3>Bedtime ends quietly</h3>
+      <p>After 30 minutes the sound fades out over 20 seconds. The speaker’s own volume goes back to where it was for the next day.</p>
+    </article>
+  </div>
+  <div class="wrap"><p class="small">The curves show example settings and are not to scale. Scheduled scenes need the PC on and awake with Songlatch running. iPhone automations never start music between 11 pm and 7 am, and iOS does not fire them every time, so the phone page has the same scenes as buttons. The iPhone features are still being tested.</p></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>One small panel, and your phone</h2>
+    <div class="panels">
+      <figure><img class="shot" src="img/scenes-light.png" width="720" height="1200" loading="lazy" alt="Scenes page listing Home, Morning, Bedtime and Leaving, with a sleep timer"><figcaption><b>Start a scene or a sleep timer</b>Stop after 15, 30 or 60 minutes, or when the song ends.</figcaption></figure>
+      <figure><img class="shot" src="img/schedule-light.png" width="720" height="1200" loading="lazy" alt="Scene settings with volume, length, fade-in, time and days"><figcaption><b>Make each scene yours</b>Set the volume, length, fade-in, time and days.</figcaption></figure>
+      <figure><img class="shot" src="img/phone-light.png" width="780" height="1560" loading="lazy" alt="Phone page with playback, volume and scene buttons"><figcaption><b>Use your phone as the remote</b>Scan a code and open a web page. No app to install.</figcaption></figure>
+    </div>
+    <p class="small">Screens show sample data.</p>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap two">
+    <div>
+      <h2>No sound? It tells you why</h2>
+      <p class="lead">Old speakers fail silently. Songlatch checks each step from Windows to the speaker and suggests a fix.</p>
+      <ul>
+        <li><b>It checks that the speaker is really playing</b>“Playing” appears only when the speaker’s own clock is moving.</li>
+        <li><b>It tries another format</b>When a speaker refuses one kind of stream, the next one is tried for you.</li>
+        <li><b>It reconnects</b>A dropped connection is picked up again. If someone plays something else on the speaker, it steps aside.</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/doctor-light.png" width="720" height="1200" loading="lazy" alt="Diagnosis page listing two problems, each with a suggested fix">
+  </div>
+</section>
+
+<section class="band ai" id="ai">
+  <div class="wrap two">
+    <div>
+      <h2>Your AI assistant can run it too</h2>
+      <p class="lead">Songlatch speaks MCP, the standard AI apps use to control tools. Any assistant on your PC that supports it can start scenes, change schedules and find out why there is no sound.</p>
+      <p class="aside">AI is optional, and nothing here needs it.</p>
+    </div>
+    <div class="chat" role="group" aria-label="Example conversation">
+      <p>Wake me at 7 on weekdays. Start quiet and go up to volume 10.</p>
+      <dl>
+        <div><dt>Time</dt><dd>07:00</dd></div>
+        <div><dt>Days</dt><dd>Weekdays</dd></div>
+        <div><dt>Volume</dt><dd>10</dd></div>
+        <div><dt>Fade in</dt><dd>10 min</dd></div>
+      </dl>
+      <p>Your Morning scene is set. It fades in over ten minutes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="needs">
+  <div class="wrap needs">
+    <div>
+      <h2>Check these before you start</h2>
+      <div class="tested" id="status">Developed with one speaker so far<strong>Harman Kardon Onyx (2013)</strong>The earlier version, EncoreCast, played on it. Other DLNA speakers may work, but none has been tested. If you try one, <a href="https://github.com/skydreamer0/encorecast/issues">tell us how it went</a>.</div>
+    </div>
+    <dl>
+      <div><dt>Your PC</dt><dd>Windows 10 or 11, switched on. Songlatch can keep it awake while music plays.</dd></div>
+      <div><dt>Your speaker</dt><dd>A network speaker that supports DLNA, on the same network as the PC.</dd></div>
+      <div><dt>Sound output</dt><dd>One Windows output set to 44.1 kHz. Other rates, including the common 48 kHz, do not work yet.</dd></div>
+      <div><dt>Delay</dt><dd>Sound arrives a few seconds late. That is fine for music, but not for video or games.</dd></div>
+      <div><dt>Music apps</dt><dd>Any app’s sound can be sent. Cover art, song controls and scenes that start music use Spotify for Windows.</dd></div>
+      <div><dt>Phone control</dt><dd>Off until you turn it on. It is unencrypted, so use it only on a home network you trust.</dd></div>
+      <div><dt>Languages</dt><dd>English and Traditional Chinese.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-white.svg" alt="Songlatch">
+    <div>
+      <a href="https://github.com/skydreamer0/encorecast">Earlier version on GitHub</a><a href="https://github.com/skydreamer0/encorecast/issues">Report a problem</a><a href="https://github.com/skydreamer0/encorecast/blob/main/LICENSE">MIT License</a>
+      <p>Songlatch uses <a href="https://github.com/dheijl/swyh-rs" style="margin:0;padding:0">swyh-rs</a> to capture and stream sound. It is an independent project and is not affiliated with Harman Kardon, Spotify, Apple or Microsoft.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
