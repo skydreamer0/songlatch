@@ -1,4 +1,4 @@
-<p align="center"><a href="https://skydreamer0.github.io/songlatch/"><img src="docs/img/social.png" alt="Songlatch" width="820"></a></p>
+<p align="center"><a href="https://skydreamer0.github.io/songlatch/"><img src="img/social.png" alt="Songlatch" width="820"></a></p>
 
 # Songlatch
 
@@ -23,19 +23,18 @@ Songlatch 把 Windows 電腦的聲音送到你原本就有的網路音響，也�
 ## 這裡有什麼
 
 ```
-docs/              網站，由 GitHub Pages 發布
-  index.html       網頁內容
-  css/site.css     顏色、字體和版面
-  js/site.js       音響和音量圖
-  img/             標誌、圖示和畫面截圖
+index.html         網頁內容
+css/site.css       顏色、字體和版面
+js/site.js         音響和音量圖
+img/               標誌、圖示和畫面截圖
 README.md          英文說明
 README.zh-TW.md    中文說明
 ```
 
-不需要建置。預覽網站：
+網站由 GitHub Pages 從 main 分支發布，不需要建置。預覽網站：
 
 ```
-python -m http.server 8000 --directory docs
+python -m http.server 8000
 ```
 
 再打開 http://localhost:8000。
