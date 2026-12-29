@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songlatch</title>
+<meta name="description" content="Songlatch plays your Windows PC's sound on the network speaker you already own, and starts by itself in the morning, when you get home and at bedtime.">
+<meta property="og:title" content="Songlatch">
+<meta property="og:description" content="Give your old speaker an encore.">
+<meta property="og:image" content="https://skydreamer0.github.io/songlatch/img/social.png">
+<meta property="og:url" content="https://skydreamer0.github.io/songlatch/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@500;600&display=swap">
+<style>
+:root { --apricot: #e9a26b; --ink: #211f1d; --petrol: #1d4a52; --dawn: #f8d79c; --dusk: #dd7d4e; --mist: #e6eeee; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 Figtree, "Segoe UI", sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: Gabarito, "Segoe UI", sans-serif; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1; letter-spacing: -.015em; }
+h2 { font-size: clamp(31px, 3.6vw, 46px); line-height: 1.06; letter-spacing: -.01em; }
+h3 { font-size: 25px; line-height: 1.15; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+img { display: block; width: 100%; height: auto; }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.lead { max-width: 34em; margin-top: 18px; font-size: 19px; }
+
+.hero { background: var(--apricot); overflow: hidden; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 20px 0; }
+nav img { width: 172px; }
+nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; }
+nav a:first-child { margin-right: auto; }
+nav a:hover { text-decoration: underline; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 40px; padding: 28px 0 72px; }
+.button { display: inline-flex; align-items: center; min-height: 54px; margin-top: 30px; padding: 0 26px; border-radius: 27px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--petrol); }
+.aside { max-width: 30em; margin-top: 14px; font-size: 15px; }
+.set { position: relative; padding: 0 0 34px 17%; }
+#speaker { display: block; width: 100%; height: auto; }
+.set img { position: absolute; left: 0; bottom: 0; width: 40%; }
+.shot { border-radius: 14px; box-shadow: 0 0 0 1px rgb(33 31 29 / .14), 0 22px 44px -14px rgb(33 31 29 / .5); }
+
+.intro { padding: 88px 0 48px; }
+.day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.day article { display: flex; flex-direction: column; padding: 40px clamp(22px, 3.2vw, 52px) 48px; }
+.day p { margin-top: 10px; }
+.day svg { display: block; width: 100%; height: auto; margin-bottom: 10px; }
+.day div { display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 15px; font-weight: 600; }
+.morning { background: var(--dawn); }
+.home { background: var(--dusk); }
+.bed, .ai { background: var(--petrol); color: #fff; }
+.small { padding: 22px 0 0; font-size: 15px; max-width: 62em; }
+
+.panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: clamp(20px, 4vw, 60px); margin-top: 52px; }
+.panels figure { margin: 0; }
+.panels .shot { max-width: 320px; margin-inline: auto; }
+figcaption { max-width: 320px; margin: 24px auto 0; }
+figcaption b { display: block; font: 600 21px/1.2 Gabarito, sans-serif; margin-bottom: 4px; }
+.band { padding: 96px 0; }
+
+.why { background: var(--mist); }
+.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 7vw, 104px); }
+.why .shot { max-width: 340px; margin-inline: auto; }
+.why ul { list-style: none; margin-top: 26px; }
+.why li { padding: 15px 0; border-top: 2px solid var(--ink); }
+.why li b { display: block; }
+
+.chat { display: grid; gap: 14px; }
+.chat p { padding: 16px 22px; border-radius: 22px; }
+.chat p:first-child { justify-self: end; max-width: 86%; border-bottom-right-radius: 5px; background: var(--apricot); color: var(--ink); }
+.chat p:last-child { justify-self: start; max-width: 86%; border-bottom-left-radius: 5px; background: #fff; color: var(--ink); }
+.chat dl { display: grid; grid-template-columns: 1fr 1.35fr .8fr 1fr; gap: 14px; margin: 8px 6px; }
+.chat dt { font-size: 15px; }
+.chat dd { font: 600 25px/1.2 Gabarito, sans-serif; }
+.ai .aside a { font-weight: 600; }
+
+.needs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(32px, 6vw, 90px); }
+.needs dl > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 20px; padding: 16px 0; border-top: 1px solid #cfcac4; }
+.needs dt { font-weight: 600; }
+.tested { margin-top: 30px; padding: 26px 28px; background: var(--apricot); border-radius: 22px; }
+.tested strong { display: block; margin: 2px 0 8px; font: 600 25px/1.15 Gabarito, sans-serif; }
+
+footer { padding: 56px 0; background: var(--ink); color: #fff; font-size: 15px; }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
+footer img { width: 200px; }
+footer a { display: inline-block; margin: 0 20px 12px 0; padding: 4px 0; }
+
+@media (max-width: 860px) {
+  .stage, .day, .two, .needs, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .stage { padding: 12px 0 56px; }
+  .band { padding: 68px 0; }
+  .intro { padding: 64px 0 36px; }
+  .day article { padding-block: 34px; }
+  .day svg { max-width: 440px; }
+  .day div { max-width: 440px; }
+}
+@media (max-width: 640px) {
+  nav a:not(:first-child):not(:last-child) { display: none; }
+  nav img { width: 150px; }
+  .panels { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .panels .shot { max-width: 270px; }
+  .needs dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .chat dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#top" id="top"><img src="img/logo-ink.svg" alt="Songlatch"></a>
+      <a href="#day">Scenes</a>
+      <a href="#ai">AI control</a>
+      <a href="#needs">What you need</a>
+      <a href="#status">Status</a>
+    </nav>
+    <div class="stage">
+      <div>
+        <h1>Give your old speaker an encore</h1>
+        <p class="lead">Songlatch plays your Windows PC’s sound on the network speaker you already own. It can start by itself in the morning, when you get home and at bedtime.</p>
+        <a class="button" href="#day">See what it does</a>
+        <p class="aside">Songlatch is still being built, so there is nothing to download yet. An earlier version, under the name EncoreCast, is <a href="https://github.com/skydreamer0/encorecast">open source on GitHub</a>.</p>
+      </div>
+      <div class="set">
+        <svg id="speaker" viewBox="0 0 560 540" role="img" aria-label="Illustration of a speaker with sound moving across its grille">
+          <path d="M150 500h44l-8 34h-28zM366 500h44l-8 34h-28z" fill="#211f1d"/>
+          <rect x="10" y="14" width="540" height="496" rx="70" fill="#211f1d"/>
+          <g id="grille" fill="#e9a26b"></g>
+        </svg>
+        <img class="shot" src="img/panel-light.png" width="720" height="1200" alt="The Songlatch panel playing a sample song at volume 15 on a living room speaker">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="day">
+  <div class="wrap intro">
+    <h2>Music that knows when to start and when to stop</h2>
+    <p class="lead">A scene connects the speaker, sets the volume and resumes Spotify. Run one with a tap, or let it run on its own.</p>
+  </div>
+  <div class="day">
+    <article class="morning">
+      <svg data-curve="morning" viewBox="0 0 400 150" role="img" aria-label="Volume rising from 1 to 10 over ten minutes"></svg>
+      <div><span>07:30, volume 1</span><span>07:40, volume 10</span></div>
+      <h3>Morning rises gently</h3>
+      <p>Choose the time and the days. Turn on fade-in and the music climbs from volume 1. Touch the volume and it leaves the rest to you.</p>
+    </article>
+    <article class="home">
+      <svg data-curve="home" viewBox="0 0 400 150" role="img" aria-label="Volume steady at 15"></svg>
+      <div><span>You walk in</span><span>Volume 15</span></div>
+      <h3>Home is already playing</h3>
+      <p>Set up an iPhone automation once, and joining your home Wi‑Fi can start the music. If something is already playing, it stays out of the way.</p>
+    </article>
+    <article class="bed">
+      <svg data-curve="bed" viewBox="0 0 400 150" role="img" aria-label="Volume steady at 8, then fading out at the end"></svg>
+      <div><span>Volume 8</span><span>Off after 30 min</span></div>
+      <h3>Bedtime ends quietly</h3>
+      <p>After 30 minutes the sound fades out over 20 seconds. The speaker’s own volume goes back to where it was for the next day.</p>
+    </article>
+  </div>
+  <div class="wrap"><p class="small">The curves show example settings and are not to scale. Scheduled scenes need the PC on and awake with Songlatch running. iPhone automations never start music between 11 pm and 7 am, and iOS does not fire them every time, so the phone page has the same scenes as buttons. The iPhone features are still being tested.</p></div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>One small panel, and your phone</h2>
+    <div class="panels">
+      <figure><img class="shot" src="img/scenes-light.png" width="720" height="1200" loading="lazy" alt="Scenes page listing Home, Morning, Bedtime and Leaving, with a sleep timer"><figcaption><b>Start a scene or a sleep timer</b>Stop after 15, 30 or 60 minutes, or when the song ends.</figcaption></figure>
+      <figure><img class="shot" src="img/schedule-light.png" width="720" height="1200" loading="lazy" alt="Scene settings with volume, length, fade-in, time and days"><figcaption><b>Make each scene yours</b>Set the volume, length, fade-in, time and days.</figcaption></figure>
+      <figure><img class="shot" src="img/phone-light.png" width="780" height="1560" loading="lazy" alt="Phone page with playback, volume and scene buttons"><figcaption><b>Use your phone as the remote</b>Scan a code and open a web page. No app to install.</figcaption></figure>
+    </div>
+    <p class="small">Screens show sample data.</p>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap two">
+    <div>
+      <h2>No sound? It tells you why</h2>
+      <p class="lead">Old speakers fail silently. Songlatch checks each step from Windows to the speaker and suggests a fix.</p>
+      <ul>
+        <li><b>It checks that the speaker is really playing</b>“Playing” appears only when the speaker’s own clock is moving.</li>
+        <li><b>It tries another format</b>When a speaker refuses one kind of stream, the next one is tried for you.</li>
+        <li><b>It reconnects</b>A dropped connection is picked up again. If someone plays something else on the speaker, it steps aside.</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/doctor-light.png" width="720" height="1200" loading="lazy" alt="Diagnosis page listing two problems, each with a suggested fix">
+  </div>
+</section>
+
+<section class="band ai" id="ai">
+  <div class="wrap two">
+    <div>
+      <h2>Your AI assistant can run it too</h2>
+      <p class="lead">Songlatch speaks MCP, the standard AI apps use to control tools. Any assistant on your PC that supports it can start scenes, change schedules and find out why there is no sound.</p>
+      <p class="aside">AI is optional, and nothing here needs it.</p>
+    </div>
+    <div class="chat" role="group" aria-label="Example conversation">
+      <p>Wake me at 7 on weekdays. Start quiet and go up to volume 10.</p>
+      <dl>
+        <div><dt>Time</dt><dd>07:00</dd></div>
+        <div><dt>Days</dt><dd>Weekdays</dd></div>
+        <div><dt>Volume</dt><dd>10</dd></div>
+        <div><dt>Fade in</dt><dd>10 min</dd></div>
+      </dl>
+      <p>Your Morning scene is set. It fades in over ten minutes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="needs">
+  <div class="wrap needs">
+    <div>
+      <h2>Check these before you start</h2>
+      <div class="tested" id="status">Developed with one speaker so far<strong>Harman Kardon Onyx (2013)</strong>The earlier version, EncoreCast, played on it. Other DLNA speakers may work, but none has been tested. If you try one, <a href="https://github.com/skydreamer0/encorecast/issues">tell us how it went</a>.</div>
+    </div>
+    <dl>
+      <div><dt>Your PC</dt><dd>Windows 10 or 11, switched on. Songlatch can keep it awake while music plays.</dd></div>
+      <div><dt>Your speaker</dt><dd>A network speaker that supports DLNA, on the same network as the PC.</dd></div>
+      <div><dt>Sound output</dt><dd>One Windows output set to 44.1 kHz. Other rates, including the common 48 kHz, do not work yet.</dd></div>
+      <div><dt>Delay</dt><dd>Sound arrives a few seconds late. That is fine for music, but not for video or games.</dd></div>
+      <div><dt>Music apps</dt><dd>Any app’s sound can be sent. Cover art, song controls and scenes that start music use Spotify for Windows.</dd></div>
+      <div><dt>Phone control</dt><dd>Off until you turn it on. It is unencrypted, so use it only on a home network you trust.</dd></div>
+      <div><dt>Languages</dt><dd>English and Traditional Chinese.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-white.svg" alt="Songlatch">
+    <div>
+      <a href="https://github.com/skydreamer0/encorecast">Earlier version on GitHub</a><a href="https://github.com/skydreamer0/encorecast/issues">Report a problem</a><a href="https://github.com/skydreamer0/encorecast/blob/main/LICENSE">MIT License</a>
+      <p>Songlatch uses <a href="https://github.com/dheijl/swyh-rs" style="margin:0;padding:0">swyh-rs</a> to capture and stream sound. It is an independent project and is not affiliated with Harman Kardon, Spotify, Apple or Microsoft.</p>
+    </div>
+  </div>
+</footer>
+<script>
+{
+  const NS = "http://www.w3.org/2000/svg";
+  const dot = (to, x, y, r) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r); to.append(c); return c; };
+
+  // 喇叭網點：聲波經過的地方變大。
+  const dots = [], step = 25;
+  for (let y = 62; y <= 462; y += step) for (let x = 55; x <= 505; x += step) dots.push({ x, y, c: dot(grille, x, y, 3) });
+  const draw = (t) => { for (const { x, y, c } of dots) {
+    const u = (x - 55) / 450, wave = 262 + Math.sin(u * 7.5 - t) * (54 + 62 * Math.sin(u * Math.PI)) ;
+    c.setAttribute("r", (3 + 7.6 * Math.exp(-(((y - wave) / 44) ** 2))).toFixed(2));
+  } };
+  draw(0.6);
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let seen = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(speaker);
+  const frame = (now) => { if (seen && !still.matches) draw(0.6 + now / 900); requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+
+  // 每個場景的音量，用同樣的網點畫。
+  const level = { morning: (u) => 1 + 6 * Math.min(1, u * 1.12), home: () => 6, bed: (u) => u < 0.8 ? 4 : 4 * (1 - (u - 0.8) / 0.2) };
+  for (const svg of document.querySelectorAll("[data-curve]")) for (let i = 0; i < 20; i++) for (let j = 0; j < 7; j++) {
+    const on = j < Math.round(level[svg.dataset.curve](i / 19));
+    const c = dot(svg, 10 + i * 20, 140 - j * 20, on ? 8 : 2.6);
+    c.setAttribute("fill", "currentColor"); if (!on) c.setAttribute("opacity", ".45");
+  }
+}
+</script>
+</body>
+</html>
