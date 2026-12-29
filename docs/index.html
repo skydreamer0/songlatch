@@ -12,101 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@500;600&display=swap">
-<style>
-:root { --apricot: #e9a26b; --ink: #211f1d; --petrol: #1d4a52; --dawn: #f8d79c; --dusk: #dd7d4e; --mist: #e6eeee; color-scheme: light; }
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 Figtree, "Segoe UI", sans-serif; overflow-x: clip; }
-h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
-h1, h2, h3 { font-family: Gabarito, "Segoe UI", sans-serif; font-weight: 600; text-wrap: balance; }
-h1 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1; letter-spacing: -.015em; }
-h2 { font-size: clamp(31px, 3.6vw, 46px); line-height: 1.06; letter-spacing: -.01em; }
-h3 { font-size: 25px; line-height: 1.15; }
-a { color: inherit; text-underline-offset: 4px; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
-img { display: block; width: 100%; height: auto; }
-.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
-.lead { max-width: 34em; margin-top: 18px; font-size: 19px; }
-
-.hero { background: var(--apricot); overflow: hidden; }
-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 20px 0; }
-nav img { width: 172px; }
-nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; }
-nav a:first-child { margin-right: auto; }
-nav a:hover { text-decoration: underline; }
-.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 40px; padding: 28px 0 72px; }
-.button { display: inline-flex; align-items: center; min-height: 54px; margin-top: 30px; padding: 0 26px; border-radius: 27px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
-.button:hover { background: var(--petrol); }
-.aside { max-width: 30em; margin-top: 14px; font-size: 15px; }
-.set { position: relative; padding: 0 0 34px 17%; }
-#speaker { display: block; width: 100%; height: auto; }
-.set img { position: absolute; left: 0; bottom: 0; width: 40%; }
-.shot { border-radius: 14px; box-shadow: 0 0 0 1px rgb(33 31 29 / .14), 0 22px 44px -14px rgb(33 31 29 / .5); }
-
-.intro { padding: 88px 0 48px; }
-.day { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.day article { display: flex; flex-direction: column; padding: 40px clamp(22px, 3.2vw, 52px) 48px; }
-.day p { margin-top: 10px; }
-.day svg { display: block; width: 100%; height: auto; margin-bottom: 10px; }
-.day div { display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 15px; font-weight: 600; }
-.morning { background: var(--dawn); }
-.home { background: var(--dusk); }
-.bed, .ai { background: var(--petrol); color: #fff; }
-.small { padding: 22px 0 0; font-size: 15px; max-width: 62em; }
-
-.panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: clamp(20px, 4vw, 60px); margin-top: 52px; }
-.panels figure { margin: 0; }
-.panels .shot { max-width: 320px; margin-inline: auto; }
-figcaption { max-width: 320px; margin: 24px auto 0; }
-figcaption b { display: block; font: 600 21px/1.2 Gabarito, sans-serif; margin-bottom: 4px; }
-.band { padding: 96px 0; }
-
-.why { background: var(--mist); }
-.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 7vw, 104px); }
-.why .shot { max-width: 340px; margin-inline: auto; }
-.why ul { list-style: none; margin-top: 26px; }
-.why li { padding: 15px 0; border-top: 2px solid var(--ink); }
-.why li b { display: block; }
-
-.chat { display: grid; gap: 14px; }
-.chat p { padding: 16px 22px; border-radius: 22px; }
-.chat p:first-child { justify-self: end; max-width: 86%; border-bottom-right-radius: 5px; background: var(--apricot); color: var(--ink); }
-.chat p:last-child { justify-self: start; max-width: 86%; border-bottom-left-radius: 5px; background: #fff; color: var(--ink); }
-.chat dl { display: grid; grid-template-columns: 1fr 1.35fr .8fr 1fr; gap: 14px; margin: 8px 6px; }
-.chat dt { font-size: 15px; }
-.chat dd { font: 600 25px/1.2 Gabarito, sans-serif; }
-.ai .aside a { font-weight: 600; }
-
-.needs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(32px, 6vw, 90px); }
-.needs dl > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 20px; padding: 16px 0; border-top: 1px solid #cfcac4; }
-.needs dt { font-weight: 600; }
-.tested { margin-top: 30px; padding: 26px 28px; background: var(--apricot); border-radius: 22px; }
-.tested strong { display: block; margin: 2px 0 8px; font: 600 25px/1.15 Gabarito, sans-serif; }
-
-footer { padding: 56px 0; background: var(--ink); color: #fff; font-size: 15px; }
-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
-footer img { width: 200px; }
-footer a { display: inline-block; margin: 0 20px 12px 0; padding: 4px 0; }
-
-@media (max-width: 860px) {
-  .stage, .day, .two, .needs, footer .wrap { grid-template-columns: minmax(0, 1fr); }
-  .stage { padding: 12px 0 56px; }
-  .band { padding: 68px 0; }
-  .intro { padding: 64px 0 36px; }
-  .day article { padding-block: 34px; }
-  .day svg { max-width: 440px; }
-  .day div { max-width: 440px; }
-}
-@media (max-width: 640px) {
-  nav a:not(:first-child):not(:last-child) { display: none; }
-  nav img { width: 150px; }
-  .panels { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .panels .shot { max-width: 270px; }
-  .needs dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .chat dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <header class="hero">
@@ -241,33 +147,6 @@ footer a { display: inline-block; margin: 0 20px 12px 0; padding: 4px 0; }
     </div>
   </div>
 </footer>
-<script>
-{
-  const NS = "http://www.w3.org/2000/svg";
-  const dot = (to, x, y, r) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r); to.append(c); return c; };
-
-  // 喇叭網點：聲波經過的地方變大。
-  const dots = [], step = 25;
-  for (let y = 62; y <= 462; y += step) for (let x = 55; x <= 505; x += step) dots.push({ x, y, c: dot(grille, x, y, 3) });
-  const draw = (t) => { for (const { x, y, c } of dots) {
-    const u = (x - 55) / 450, wave = 262 + Math.sin(u * 7.5 - t) * (54 + 62 * Math.sin(u * Math.PI)) ;
-    c.setAttribute("r", (3 + 7.6 * Math.exp(-(((y - wave) / 44) ** 2))).toFixed(2));
-  } };
-  draw(0.6);
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let seen = true;
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(speaker);
-  const frame = (now) => { if (seen && !still.matches) draw(0.6 + now / 900); requestAnimationFrame(frame); };
-  requestAnimationFrame(frame);
-
-  // 每個場景的音量，用同樣的網點畫。
-  const level = { morning: (u) => 1 + 6 * Math.min(1, u * 1.12), home: () => 6, bed: (u) => u < 0.8 ? 4 : 4 * (1 - (u - 0.8) / 0.2) };
-  for (const svg of document.querySelectorAll("[data-curve]")) for (let i = 0; i < 20; i++) for (let j = 0; j < 7; j++) {
-    const on = j < Math.round(level[svg.dataset.curve](i / 19));
-    const c = dot(svg, 10 + i * 20, 140 - j * 20, on ? 8 : 2.6);
-    c.setAttribute("fill", "currentColor"); if (!on) c.setAttribute("opacity", ".45");
-  }
-}
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
